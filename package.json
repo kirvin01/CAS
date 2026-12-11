@@ -1,0 +1,32 @@
+{
+  "name": "cas",
+  "version": "1.0.0",
+  "description": "Scraper de convocatorias Cusco / Ing. Sistemas → SQL Server + Telegram",
+  "main": "src/scrape.js",
+  "scripts": {
+    "scrape": "node src/scrape.js",
+    "schema": "sqlcmd -S localhost\\SQLEXPRESS -E -C -i sql/schema.sql",
+    "telegram:setup": "node src/telegram-setup.js",
+    "start": "node src/scrape.js"
+  },
+  "keywords": [
+    "convocatorias",
+    "scraper",
+    "sqlserver",
+    "telegram",
+    "cusco"
+  ],
+  "author": "",
+  "license": "ISC",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "cheerio": "^1.2.0",
+    "dotenv": "^18.0.9",
+    "msnodesqlv8": "^6.2.2",
+    "mssql": "^12.7.13"
+  }
+}
